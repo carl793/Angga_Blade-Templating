@@ -7,7 +7,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/student', function () {
+ Route::get('/student', function () {
     return view('student');
 });
  
@@ -22,13 +22,10 @@ Route::get('/profile', function () {
 Route::get('/studentinfo', [StudentController::class, 'index']);
 
 
-// Part 1: Simple text responses
 Route::get('/', function () {
     return "Welcome to the YUEM Student management System";
 });
 
-// Part 2: Route Groups (Organization)
-// This makes URLs look like: yoursite.com/admin/dashboard
 Route::prefix('admin')->group(function () {
     Route::get('/dashboard', function () {
         return "Admin Dashboard";
@@ -40,20 +37,30 @@ Route::prefix('admin')->group(function () {
 });
 
 
-// Part 3: Connect to the View
 Route::get('/students-view', function () {
     return view('students'); 
 });
 
-// Part 4: Connect to the Controller
+
 Route::get('/students-controller', [StudentsController::class, 'index']);
 
-// Part 5: URL Parameters (Route Model Binding)
+
 Route::get('/student/{id}', function ($id) {
     return "Student ID: " . $id;
 });
 
-// Part 7: The Update Route (Handles the form submission)
+
 Route::put('/student/update', function () {
     return "Student Updated!";
 });
+
+Route::get('/studentss', function () {
+    return view('studentss', [
+        'name' => 'Carl Joseph O. Angga', 
+        'subjects' => ['Programming', 'Database', 'Networking', 'Human-Computer Interaction', 'Software Development'],
+        'isEnrolled' => true
+    ]);
+});
+ 
+ 
+

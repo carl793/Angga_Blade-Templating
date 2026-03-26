@@ -5,6 +5,6 @@
 
 <h3>Register Student</h3>
 <form action="/student/update" method="POST">
-     @method('PUT') <input type="text" name="name" placeholder="Enter Name">
+    @csrf @method('PUT') <input type="text" name="name" placeholder="Enter Name">
     <button type="submit">Register</button>
 </form>
